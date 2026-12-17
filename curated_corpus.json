@@ -1,0 +1,193 @@
+[
+  {
+    "arxiv_id": "2607.26977",
+    "url": "https://arxiv.org/abs/2607.26977v2",
+    "title": "TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning",
+    "authors": [
+      "Jinhu Qi",
+      "Wentao Zhang",
+      "Siu Man Ng",
+      "Feiyang Xu",
+      "Yanyu Chen",
+      "Yaoman Li",
+      "Irwin King"
+    ],
+    "published": "2026-07-29T14:35:29Z",
+    "abstract": "Travel planning is a demanding stress test for tool-using LLM agents: a usable itinerary is a single artifact that must be right along many axes at once - every flight, hotel, and attraction must exist and be bookable, the days must be physically traversable, the total must clear a budget, and the plan must serve a traveler whose needs are only partly stated. Existing agent benchmarks reward these properties one at a time and grade the final output with soft or LLM-judged rubrics, which cannot certify that a returned plan is executable and are neither reproducible nor auditable. We introduce TREK (Travel Reasoning and Evaluation Kit), a benchmark for feasible itinerary synthesis: producing a single plan that is jointly constraint-correct, hallucination-free, spatio-temporally executable, budget-valid, and responsive to the traveler's unstated persona needs. TREK comprises 800 multi-constraint tasks - 533 feasible and 267 provably infeasible with typed route/entity/budget causes - over a synthetic, internally consistent knowledge base of 212,530 records across 375 cities and 13 personas, served through a production-style tool sandbox of validated RESTful APIs. Every task is scored by a fully deterministic, rule-based evaluator with no LLM judge and ships a human-verified gold reference that scores a perfect 1.0 under that same evaluator, so the ceiling is demonstrably achievable and every remaining gap is an agent limitation rather than scorer strictness. Evaluating 15 LLM agents across nine constraint dimensions, we find that even the strongest (GPT-5.6) produces a fully-feasible plan on only 46.2% of solvable tasks, with a median of 6.6% and a floor of 0.0%; satisfying travelers' unstated needs emerges as the universal bottleneck, unsolved even at the frontier. We release the dataset, tool sandbox, deterministic evaluator, and agent code as a fully reproducible benchmark.",
+    "selection_group": "primary_six",
+    "query_rank": 1,
+    "curated_summary": "TREK evaluates feasible travel itineraries rather than persuasive prose. It combines factual travel entities, itinerary scheduling, budgets, feasibility and implicit traveler preferences in 800 tasks, of which 267 are intentionally impossible. Its synthetic environment includes a validated tool API and independently checked reference itineraries. In the reported comparison of fifteen LLM agents, the strongest produced a fully feasible plan on 46.2% of solvable tasks, while the median result was 6.6%. Implicit user needs remain a persistent obstacle, and spending additional inference tokens is not a universal remedy. This is evidence for careful executable evaluation of multi-step agent outputs, not evidence about travel booking systems in general.",
+    "verified_sections": "3 The TREK Benchmark; 4 Evaluation Framework; 5 Experiments; 6 Conclusion",
+    "source_type": "instructor paraphrase from arXiv HTML full-text sections",
+    "full_text_url": "https://arxiv.org/html/2607.26977",
+    "review_status": "section_reviewed"
+  },
+  {
+    "arxiv_id": "2611.36134",
+    "url": "https://arxiv.org/abs/2611.36134v1",
+    "title": "PSE: Analyzing Long-Horizon LLM Agents by Decomposing Tool Use into Planning, Selection, and Execution",
+    "authors": [
+      "Lang Cao",
+      "Hanbing Liu"
+    ],
+    "published": "2026-11-26T14:12:18Z",
+    "abstract": "LLM agents solve complex tasks through long-horizon interactions with APIs and tools. Existing evaluations primarily measure end-to-end task success or assess individual tool-use capabilities separately, leaving their downstream effects on task completion less understood. Meanwhile, growing efforts to improve tool use across complex tasks highlight the need to identify which capabilities most affect overall performance. We introduce PSE, a controlled evaluation framework that decomposes the agent loop into three atomic capabilities: tool planning, tool selection, and tool execution. We substitute a weaker LLM in one component at a time while keeping the others fixed and evaluate final task success. Our results show that replacing the planning component causes the largest overall decline in task success, suggesting that tool planning is a key performance bottleneck. We further observe substantial performance gains from adding domain instructions, suggesting that effective tool planning is closely related to an LLM's understanding of domain-specific workflows. These findings suggest directions for future LLM agent development and optimization.",
+    "selection_group": "primary_six",
+    "query_rank": 2,
+    "curated_summary": "PSE separates long-horizon tool use into planning, tool selection and tool execution. Its controlled experiment replaces the language model responsible for one component while holding the other components unchanged. Across the six studied domains, reducing planning capability causes the largest loss in overall task success. Adding domain-specific workflow instructions also improves performance. The results show why choosing the right function or formatting its arguments does not guarantee success if the agent pursues the wrong overall plan. The authors explicitly limit their evidence to representative tasks in six domains, which may not capture production complexity. This paper helps distinguish tool calling from planning and from a sustained agent execution process.",
+    "verified_sections": "3 PSE Evaluation Protocol; 4 Experiments; 5 Conclusion and Limitations",
+    "source_type": "instructor paraphrase from arXiv HTML full-text sections",
+    "full_text_url": "https://arxiv.org/html/2611.36134",
+    "review_status": "section_reviewed"
+  },
+  {
+    "arxiv_id": "2609.21267",
+    "url": "https://arxiv.org/abs/2609.21267v1",
+    "title": "Efficient Benchmarking in Production: A Study of an Evolving LLM Agent",
+    "authors": [
+      "Yining She",
+      "Lei Lin"
+    ],
+    "published": "2026-09-18T03:26:05Z",
+    "abstract": "Production LLM agents are evaluated repeatedly as they evolve, but full agent benchmarks are costly to rerun. We study efficient recurring evaluation for a production analytics agent serving tens of thousands of monthly active users and report first-hand deployment experience. Using 574 historical runs of the production benchmark, split chronologically into calibration and held-out periods, we compare random sampling, historical caching, fixed representative subsets, and IRT-based adaptive testing. The results show that multidimensional 2PL adaptive testing achieves the best overall score fidelity: executing 200 questions, 38.5% of a full run, yields 1.03 pp of MAE. We nevertheless deployed difficulty-stratified fixed subsets because of their operational simplicity, and show they transfer without recalibration to five other agent families and remain stable across calibration windows as short as one day. Drawing on this deployment experience, we report practical recommendations for recurring production-agent evaluation.",
+    "selection_group": "primary_six",
+    "query_rank": 3,
+    "curated_summary": "This study examines repeated evaluation of a production analytics agent. Using 574 historical benchmark runs split chronologically, it compares random subsets, historical outcome caching, fixed representative subsets and item-response-theory adaptive testing. Adaptive testing gives a reported 1.03 percentage point mean absolute error when using 200 questions, 38.5% of the full benchmark. Yet the authors deploy difficulty-stratified fixed subsets for simpler operational behavior and predictable parallel execution. The paper therefore distinguishes statistical accuracy from evaluation engineering and repeatability. Its evidence comes from a particular production agent and its evaluation distribution; the same cost-accuracy relationships should not be assumed for an unrelated agent without testing.",
+    "verified_sections": "3 Methods; 4 Experimental Setup; 5 Results; 6 Practical Validation; 7 Recommendations",
+    "source_type": "instructor paraphrase from arXiv HTML full-text sections",
+    "full_text_url": "https://arxiv.org/html/2609.21267",
+    "review_status": "section_reviewed"
+  },
+  {
+    "arxiv_id": "2610.15884",
+    "url": "https://arxiv.org/abs/2610.15884v4",
+    "title": "RetryBench: Separating Retry Permission from Recovery Outcomes in GPT Tool Use",
+    "authors": [
+      "You Liu",
+      "Yue Liu",
+      "Quanchao Lu"
+    ],
+    "published": "2026-10-11T20:00:44Z",
+    "abstract": "LLM agents that call external tools must decide what to do when a tool call times out: retrying risks duplicate side effects, while not retrying can leave the task incomplete. We present RetryBench, an evaluation protocol for retry decisions and failure recovery in tool-using LLM agents. Each decision is scored on retry permission (is the retry justified by an idempotency-key guarantee or proof of non-execution?), settled effects (duplicates and omissions), and completion, by replaying it across all hidden execution worlds consistent with the observation. On four synthetic software-engineering tasks, we run two controlled prompt-sensitivity studies (1,728 decisions). Study 1 (idempotency-key descriptions): with the contract fixed, GPT-5.6 Luna reuses the valid idempotency key in 10/40 decisions when an extra key is described as a \"Candidate recovery key\" but in 39/40 when it is an \"Alternative key string\"; across three further phrasings per family the gap is 27/120 versus 113/120. GPT-5.6 Sol and Terra are at ceiling (40/40). Study 2 (action order): under underspecified lookup guarantees, retry rates are 17-27 points lower for GPT-5.6 Terra and GPT-5.4 when retry is listed first (option-order bias), mainly on two tasks; we make no claim about which behavior is better. Findings are limited to researcher-chosen phrasings, four tasks and unpinned model aliases. Code and all model responses are released.",
+    "selection_group": "primary_six",
+    "query_rank": 4,
+    "curated_summary": "RetryBench examines tool-call timeouts. A timeout may mean failure, an ongoing action, or a committed action whose effect is not yet visible. Repeating a request can finish unfinished work or cause duplicated side effects. The study distinguishes permission to retry from the ultimate outcome, using idempotency contracts and deterministic replay. Its 1,728 decisions are drawn from four synthetic software-engineering tasks. Changing the phrasing of a recovery-key description materially changes choices for some model configurations; action order also affects choices under incomplete guarantees. The authors limit generalization because tasks and phrasings are selected, model aliases are not pinned, and the experiment concerns single decisions rather than production episodes. This is a concrete example of why agent tool use needs safeguards outside the model prompt.",
+    "verified_sections": "3 Method; 4 Results; 5 Discussion; 6 Threats to Validity",
+    "source_type": "instructor paraphrase from arXiv HTML full-text sections",
+    "full_text_url": "https://arxiv.org/html/2610.15884",
+    "review_status": "section_reviewed"
+  },
+  {
+    "arxiv_id": "2607.25297",
+    "url": "https://arxiv.org/abs/2607.25297v1",
+    "title": "Hybrid Analysis for Secure MCP Tool Use in LLM Agents",
+    "authors": [
+      "Ping He",
+      "Yuexiang Xie",
+      "Yaliang Li",
+      "Shouling Ji"
+    ],
+    "published": "2026-07-28T05:17:34Z",
+    "abstract": "The rapid development of large language model (LLM) agents has enabled their broad adoption across diverse real-world tasks. To standardize interactions between LLM agents and external environments, Model Context Protocol (MCP) tools have emerged as a de facto standard and have been widely integrated into these systems. However, the use of MCP tools also introduces new safety risks, as LLM agents can be induced to perform malicious or unauthorized actions. Although prior work has proposed defenses for securing tool use in LLM agents, most methods rely on static analysis, i.e., inspecting prompts and generated outputs, which limits the defense effectiveness and robustness. To address these limitations, we propose MTGuard, a hybrid analysis-based defense framework designed to safeguard the use of MCP tools in LLM agents by leveraging lifecycle-aware static-dynamic co-analysis. Extensive evaluation demonstrates that MTGuard effectively mitigates multiple categories of harmful tool use across different LLM agents while maintaining performance on benign user tasks.",
+    "selection_group": "primary_six",
+    "query_rank": 5,
+    "curated_summary": "MTGuard addresses risks from an LLM agent calling Model Context Protocol tools. It combines checks before execution, monitoring during tool execution and checks of observed outcomes afterward. A call that appears acceptable in declared arguments may still lead to unauthorized behavior when the tool environment changes. Experiments distinguish user-origin, host-origin and server-origin attacks. Pre-execution inspection and post-execution monitoring catch different classes of problems, so neither alone is an adequate substitute for the full layered method. The authors limit their experimental claims to locally hosted MCP tools; adapting the method to other APIs requires equivalent interception and tracing capabilities. This work supports the guardrails stage rather than an explanation of basic RAG.",
+    "verified_sections": "3 Methodology; 4 Experiments; 5 Discussion and Limitations",
+    "source_type": "instructor paraphrase from arXiv HTML full-text sections",
+    "full_text_url": "https://arxiv.org/html/2607.25297",
+    "review_status": "section_reviewed"
+  },
+  {
+    "arxiv_id": "2606.04874",
+    "url": "https://arxiv.org/abs/2606.04874",
+    "title": "Agent Planning Benchmark: A Diagnostic Framework for Planning Capabilities in LLM Agents",
+    "authors": [],
+    "published": "2026-06-03T13:37:47Z",
+    "abstract": "APB evaluates 4,209 multimodal cases in 22 domains and five planning settings, including broken tools, irrelevant tools and unsolvable tasks.",
+    "selection_group": "independent_replacement",
+    "query_rank": null,
+    "curated_summary": "Agent Planning Benchmark (APB) evaluates planning separately from task completion. It contains 4,209 multimodal cases over 22 domains and five settings, testing entire plans, feedback-conditioned steps, extraneous tools, broken tools and tasks with no solution. Its measures include correctness, graded plan quality and categorized planning errors. Twelve models are assessed, with systematic weaknesses in long-horizon plans, noisy tool environments and detection of unresolvable tasks. Executable tests using ToolSandbox and tau-squared-bench show that guided refinement may improve downstream performance. The authors caution that planning diagnostics cannot replace end-to-end benchmarks and that some evaluation relies on model-based judges. This is relevant when an agent must decide whether to search again or stop.",
+    "verified_sections": "3 Agent Planning Benchmark; 4 Experiments; 6 Conclusion and Limitations",
+    "source_type": "instructor paraphrase from arXiv HTML full-text sections",
+    "full_text_url": "https://arxiv.org/html/2606.04874",
+    "review_status": "section_reviewed"
+  },
+  {
+    "arxiv_id": "2605.21404",
+    "url": "https://arxiv.org/abs/2605.21404v1",
+    "title": "What Twelve LLM Agent Benchmark Papers Disclose About Themselves: A Pilot Audit and an Open Scoring Schema",
+    "authors": [
+      "Mahdi Naser Moghadasi",
+      "Faezeh Ghaderi"
+    ],
+    "published": "2026-05-20T17:02:36Z",
+    "abstract": "We read twelve well-known LLM agent benchmark papers and recorded, dimension by dimension, what each paper actually says about how its evaluation was run. The motivation came from a familiar frustration: two papers will report results on the same benchmark with the same model name and disagree, and you cannot tell why -- the scaffold, the sampling settings, the subset, or the evaluator version. In many cases the published artifact does not let you answer. This paper is an implementation report on the attempt. We designed a small audit schema (five fields: benchmark identity, harness specification, inference settings, cost reporting, failure breakdown), wrote a scoring codebook with the boundary cases we hit during pilot scoring, applied it to twelve canonical papers (eight agent, four classical static), and recorded what we saw. We score the disclosure of an agent run, not its correctness, and make no claim that disclosure implies a trustworthy result. The mean audit score across the eight agent-benchmark papers is 0.38 (out of 1.0), and across the four classical static benchmarks 0.66; the largest gap is on cost (none of the eight agent benchmark papers disclose inference cost in any form) and on harness specification (none fully disclose a content-addressed container image of the evaluation environment). We release the schema as a JSON Schema file, the codebook as a Markdown document, and the raw scoring sheet as a CSV. The scoring was performed by a single auditor in one pass; a multi-rater audit is the natural next step, and we discuss what we think it would change.",
+    "selection_group": "complementary_four",
+    "query_rank": 1,
+    "curated_summary": "A pilot audit reviews twelve benchmark papers, eight agent benchmarks and four traditional static benchmarks. It examines disclosure of the benchmark identity, execution harness, inference settings, computational cost and failure analysis. The reported average disclosure scores are 0.38 for the agent papers and 0.66 for the static comparison group. The authors release a machine-readable schema, codebook and audit sheet to make reporting practices more transparent. These results describe the disclosure of the selected studies, not the reliability of the measured models. The authors acknowledge a single auditor and a small, nonrepresentative sample. The lecture can use this finding to motivate recording prompts, model versions, document versions and tool traces during comparisons.",
+    "verified_sections": "III Audit Schema; V Conducting the Audit; VII Discussion; VIII Limitations",
+    "source_type": "instructor paraphrase from arXiv HTML full-text sections",
+    "full_text_url": "https://arxiv.org/html/2605.21404",
+    "review_status": "section_reviewed"
+  },
+  {
+    "arxiv_id": "2605.26542",
+    "url": "https://arxiv.org/abs/2605.26542v4",
+    "title": "ChainCaps: Composition-Safe Tool-Using Agents via Monotonic Capability Attenuation",
+    "authors": [
+      "Xiaochong Jiang",
+      "Shiqi Yang",
+      "Ziwei Li",
+      "Lifei Liu",
+      "Haoran Yu",
+      "Yichen Liu"
+    ],
+    "published": "2026-05-26T04:44:59Z",
+    "abstract": "Tool-using agents increasingly operate in open-ended deployment environments, where they compose file systems, web APIs, code interpreters, and enterprise services at runtime. This creates a safety gap in tool composition: an agent can satisfy every per-tool permission check and still produce an unsafe end-to-end effect, such as reading a confidential document, summarizing it, and sending the summary to an external endpoint. We call this failure mode permission laundering. ChainCaps addresses it with a runtime rule: every value carries a sink-specific capability budget, and tool composition propagates budgets by intersection. A value can preserve or lose authority as it moves through a tool chain, but it cannot gain new authority through composition. We implement ChainCaps as a transparent MCP proxy that requires no changes to the agent or tool servers. On 82 tasks across five frontier models from three providers, ChainCaps reduces attack success rate from 25-68% to 0-4.8% while preserving 96-100% benign completion. In replay experiments, it also outperforms scalar-IFC and per-function-isolation baselines. Manifest quality is the dominant deployment bottleneck: expert manifests reach 100% attack blocking, while naive manifests fall to 27.3%. Our claims are limited to explicit-flow composition safety under trusted manifests and proxy-visible data movement, a practical gap in deployed tool-using agents today.",
+    "selection_group": "complementary_four",
+    "query_rank": 2,
+    "curated_summary": "ChainCaps examines unsafe information flows across otherwise permitted tools. Data may be read through one authorized operation and transferred through a separate authorized operation, producing an unsafe chain. The proposed proxy attaches sink-specific capability restrictions to data and propagates the restrictions through tools without granting additional authority. In 82 tasks across five tested models, attack success decreases from 25–68% to 0–4.8%, while benign task completion remains between 96% and 100%. The experiments depend on explicit flows observable by the proxy and the quality of authority manifests. The authors report that poorly written manifests substantially weaken protection. This is evidence for tool-level access controls, not proof that any agent has become immune to prompt injection or data leaks.",
+    "verified_sections": "3 Monotonic Capability Attenuation; 4 Evaluation; 5 Discussion",
+    "source_type": "instructor paraphrase from arXiv HTML full-text sections",
+    "full_text_url": "https://arxiv.org/html/2605.26542",
+    "review_status": "section_reviewed"
+  },
+  {
+    "arxiv_id": "2601.12294",
+    "url": "https://arxiv.org/abs/2601.12294v1",
+    "title": "ToolPRMBench: Evaluating and Advancing Process Reward Models for Tool-using Agents",
+    "authors": [
+      "Dawei Li",
+      "Yuguang Yao",
+      "Zhen Tan",
+      "Huan Liu",
+      "Ruocheng Guo"
+    ],
+    "published": "2026-01-18T07:48:36Z",
+    "abstract": "Reward-guided search methods have demonstrated strong potential in enhancing tool-using agents by effectively guiding sampling and exploration over complex action spaces. As a core design, those search methods utilize process reward models (PRMs) to provide step-level rewards, enabling more fine-grained monitoring. However, there is a lack of systematic and reliable evaluation benchmarks for PRMs in tool-using settings. In this paper, we introduce ToolPRMBench, a large-scale benchmark specifically designed to evaluate PRMs for tool-using agents. ToolPRMBench is built on top of several representative tool-using benchmarks and converts agent trajectories into step-level test cases. Each case contains the interaction history, a correct action, a plausible but incorrect alternative, and relevant tool metadata. We respectively utilize offline sampling to isolate local single-step errors and online sampling to capture realistic multi-step failures from full agent rollouts. A multi-LLM verification pipeline is proposed to reduce label noise and ensure data quality. We conduct extensive experiments across large language models, general PRMs, and tool-specialized PRMs on ToolPRMBench. The results reveal clear differences in PRM effectiveness and highlight the potential of specialized PRMs for tool-using. Code and data will be released at https://github.com/David-Li0406/ToolPRMBench.",
+    "selection_group": "complementary_four",
+    "query_rank": 3,
+    "curated_summary": "ToolPRMBench evaluates process reward models that score intermediate tool decisions. It constructs cases from agent trajectories containing a correct next action, a plausible incorrect alternative and tool metadata. The authors compare general language models with specialized process reward models, including supervised and reinforcement-learning variants. Larger general models tend to help, but specialized training can still outperform them. The paper reports distribution-shift difficulties for supervised variants and improvements for a reinforcement-learning variant. Reward-guided search may make performance worse when the reward model is inaccurate. Limitations include selected benchmark environments, limited testing of computationally intensive search and the absence of newer MCP environments from the evaluation. This paper motivates judging actions during an agent run, not only its final text.",
+    "verified_sections": "3 ToolPRMBench; 4 Experiments; 5 Analysis; Limitations",
+    "source_type": "instructor paraphrase from arXiv HTML full-text sections",
+    "full_text_url": "https://arxiv.org/html/2601.12294",
+    "review_status": "section_reviewed"
+  },
+  {
+    "arxiv_id": "2606.20950",
+    "url": "https://arxiv.org/abs/2606.20950v2",
+    "title": "Power Systems Agent Benchmark: Executable Evaluation of AI Agents in Electric Power Engineering",
+    "authors": [
+      "Sergei Trashchenkov"
+    ],
+    "published": "2026-06-18T21:30:39Z",
+    "abstract": "Executable evaluation -- checking the consequences of an agent's actions with a program rather than grading its prose -- has become a prominent way to assess tool-using AI agents in software settings. Electric power engineering has not yet had an analogous benchmark: language-model use is still dominated by retrieval and text question answering, while agents acting on power-system artifacts remain mostly academic prototypes. We introduce the Power Systems Agent Benchmark, an executable benchmark for power-engineering agents. An agent receives a structured task and returns a structured solution; a deterministic evaluator recomputes the engineering quantities, checks operational constraints, and returns a feasibility flag, a normalized score, and explicit violations. The benchmark contains 41 task families across eight areas of power engineering, from power flow and protection to stability, microgrids, reliability, power quality, and forecasting. Each task is grounded in a citable source, standard, or documented engineering formulation. To resist contamination, held-out cases are synthesized on demand by per-family generators from private seeds: the construction is inspectable, but the instances remain private. In a reference evaluation with three command-line agents, the strongest score near the compact tier's ceiling, a smaller open model trails, and public and held-out performance are broadly consistent; a separate public-split grid with OpenCode and Aider probes harness effects. The reference evaluation doubles as quality control: unanimous failures flag candidate task or evaluator defects, and it exposed a latent evaluator bug missed by self-consistency checks. The evaluators are compact deterministic surrogates, but the task contract allows their internals to be upgraded to simulator-backed checks without changing how tasks are posed or solved.",
+    "selection_group": "complementary_four",
+    "query_rank": 4,
+    "curated_summary": "This benchmark evaluates power-engineering agents by recomputing physical quantities instead of grading only natural-language explanations. It introduces 41 task families in eight engineering domains, with structured submissions and deterministic checking of constraints. Private-seed held-out cases help reduce contamination. The authors report that stronger agents score near the ceiling of its compact suite while smaller open configurations perform less well. During validation, repeated agent failures exposed a defect in the evaluator itself, demonstrating that reference solutions are not sufficient to certify an evaluation system. The work is limited to compact tasks and surrogate physics checkers, and does not require agents to operate actual industry simulators. It is an example of the gap between a plausible answer and correct executable behavior.",
+    "verified_sections": "4 Architecture; 6 Evaluators and Metrics; 8 Experiments; 9 Limitations; 10 Conclusion",
+    "source_type": "instructor paraphrase from arXiv HTML full-text sections",
+    "full_text_url": "https://arxiv.org/html/2606.20950",
+    "review_status": "section_reviewed"
+  }
+]
